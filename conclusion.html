@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="turbo-cache-control" content="no-cache">
+<script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.13/dist/turbo.es2017-umd.js"></script>
+<script src="assets/js/music.js"></script>
+
+    <title>One Last Thing ❤️ | Between Us</title>
+    <meta name="description" content="A final message from the heart, for Teddy.">
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+</head>
+
+<body>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+        :root {
+            --purple: #8b5cf6;
+            --deep: #5b21b6;
+            --light: #f4efff;
+            --text: #393044;
+            --muted: #887f92;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fff;
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: min(100% - 36px, 720px);
+            margin: auto;
+            padding: 28px 0 120px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 75px;
+        }
+
+        .brand { font-weight: 700; color: var(--deep); }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .back-link {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--deep);
+            text-decoration: none;
+            padding: 8px 13px;
+            border-radius: 30px;
+            border: 1px solid #e8def5;
+            transition: 0.2s ease;
+        }
+        .back-link:hover { background: var(--light); }
+
+        .chapter {
+            background: var(--light);
+            color: var(--deep);
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .hero { text-align: center; margin-bottom: 45px; }
+
+        .eyebrow {
+            color: var(--purple);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 17px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(39px, 8vw, 58px);
+            font-weight: 500;
+            color: #30243e;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero p { color: var(--muted); font-size: 14px; line-height: 1.9; }
+
+        .message-card {
+            border: 1px solid #eee7f8;
+            border-radius: 23px;
+            padding: clamp(23px, 5vw, 43px);
+            box-shadow: 0 15px 50px rgba(91, 33, 182, 0.06);
+            background: white;
+        }
+
+        .message-label {
+            color: var(--purple);
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .message {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(18px, 4vw, 21px);
+            line-height: 2;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            color: #51465d;
+        }
+
+        /* Typing: typed text + invisible remainder keeps the layout fixed */
+        .ghost { color: transparent; user-select: none; }
+
+        .caret {
+            display: inline-block;
+            position: relative;
+            width: 0;
+            height: 1em;
+            vertical-align: text-bottom;
+        }
+        .caret::after {
+            content: "";
+            position: absolute;
+            left: 1px; top: 0.1em;
+            width: 2px; height: 1.1em;
+            background: var(--purple);
+            border-radius: 2px;
+            animation: blink 1s steps(1) infinite;
+        }
+        .typing-done .caret { display: none; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .sr-only {
+            position: absolute;
+            width: 1px; height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        .love {
+            margin-top: 34px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: clamp(25px, 6.4vw, 36px);
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+            color: var(--deep);
+            white-space: pre-wrap;
+        }
+        .love.glow {
+            animation: glow 3.2s ease-in-out infinite;
+        }
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 0 rgba(139, 92, 246, 0); }
+            50% { text-shadow: 0 0 18px rgba(139, 92, 246, 0.35); }
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-family: 'Playfair Display', serif;
+            color: var(--deep);
+            font-size: 23px;
+            font-style: italic;
+            opacity: 0;
+            transition: opacity 1.6s ease;
+        }
+        .signature.show { opacity: 1; }
+
+        .contact-section { text-align: center; margin-top: 60px; }
+
+        .contact-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .contact-section > p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 430px;
+            margin: 0 auto 27px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .contact-btn {
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            min-height: 48px;
+            border-radius: 30px;
+            padding: 14px 21px;
+            background: var(--light);
+            color: var(--deep);
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .contact-btn:hover { background: #e9ddff; transform: translateY(-3px); }
+        .contact-btn.whatsapp { background: var(--purple); color: white; }
+        .contact-btn.whatsapp:hover { background: var(--deep); }
+
+        .no-pressure {
+            margin-top: 24px;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .contact-note {
+            margin-top: 14px;
+            font-size: 12px;
+            color: var(--deep);
+            min-height: 1.2em;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 75px;
+            color: #a49bab;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--deep);
+            font-size: 12px;
+            letter-spacing: 0;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer-links a:hover { text-decoration: underline; }
+
+        /* Butterflies */
+        .butterfly {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            font-size: 17px;
+            opacity: 0;
+            animation: fly 8s linear forwards;
+        }
+
+        @keyframes fly {
+            0%   { transform: translate(0, 20px) rotate(-15deg); opacity: 0; }
+            15%  { opacity: 0.8; }
+            25%  { transform: translate(calc(var(--dx) * 0.6), -60px) rotate(12deg); }
+            50%  { transform: translate(calc(var(--dx) * -0.4), -120px) rotate(-12deg); }
+            75%  { transform: translate(var(--dx), -180px) rotate(10deg); }
+            100% { transform: translate(calc(var(--dx) * 0.2), -240px) rotate(-8deg); opacity: 0; }
+        }
+
+        /* Music player */
+        .music-player {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(92%, 420px);
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid #eee5fa;
+            border-radius: 50px;
+            padding: 11px 17px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            box-shadow: 0 8px 30px rgba(40,20,70,0.10);
+            z-index: 10;
+        }
+
+        .music-icon {
+            width: 37px; height: 37px;
+            background: var(--light);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--deep);
+        }
+
+        .music-details { flex: 1; min-width: 0; }
+        .music-details strong { display: block; font-size: 12px; }
+        .music-details span { font-size: 10px; color: var(--muted); }
+
+        .music-toggle {
+            width: 42px; height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: var(--purple);
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Call modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(48, 36, 62, 0.45);
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.3s ease;
+        }
+        .modal[hidden] { display: none; }
+
+        .modal-card {
+            position: relative;
+            width: min(100%, 380px);
+            max-height: 90vh;
+            max-height: 90dvh;
+            overflow-y: auto;
+            background: #fff;
+            border: 1px solid #eee7f8;
+            border-radius: 26px;
+            padding: 34px 26px 28px;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(91, 33, 182, 0.25);
+            animation: pop 0.45s cubic-bezier(.2, 1.3, .4, 1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px; right: 10px;
+            width: 40px; height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: var(--light);
+            color: var(--deep);
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .modal-emoji {
+            font-size: 44px;
+            margin-bottom: 14px;
+            animation: wobble 2.4s ease-in-out infinite;
+        }
+
+        .call-line {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            line-height: 1.6;
+            color: #51465d;
+            margin-bottom: 14px;
+            animation: riseIn 0.6s ease both;
+        }
+        .call-line.final {
+            font-weight: 600;
+            font-style: italic;
+            color: var(--deep);
+            font-size: 21px;
+        }
+
+        .modal-actions { margin-top: 18px; animation: riseIn 0.6s ease both; }
+        .modal-actions[hidden] { display: none; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes pop { from { opacity: 0; transform: scale(0.85) translateY(14px); } to { opacity: 1; transform: none; } }
+        @keyframes riseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        @keyframes wobble { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+        @media (max-width: 600px) {
+            header { margin-bottom: 55px; }
+            .contact-buttons { flex-direction: column; align-items: stretch; }
+            .contact-btn { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .turbo-progress-bar { background: #8b5cf6; }
+    </style>
+
+    <main class="container">
+
+        <header>
+            <div class="brand">Between Us. ❤️</div>
+            <div class="header-right">
+                <a class="back-link" href="story.html">← Back to the story</a>
+                <div class="chapter">FINAL CHAPTER</div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <p class="eyebrow">Before you leave</p>
+            <h1>One Last Thing, Teddy ❤️</h1>
+            <p>
+                If you've made it this far, thank you for taking
+                the time to read everything.
+            </p>
+        </section>
+
+        <section class="message-card" id="messageCard">
+
+            <p class="message-label">From my heart, to yours</p>
+
+            <!-- Full text for screen readers / accessibility -->
+            <p class="sr-only" id="fullText"></p>
+
+            <div class="message" id="finalMessage" aria-hidden="true">
+                <span id="typed"></span><span class="caret" id="caret1"></span><span class="ghost" id="ghost"></span>
+            </div>
+
+            <div class="love" id="loveLine" aria-hidden="true">
+                <span id="loveTyped"></span><span class="caret" id="caret2"></span><span class="ghost" id="loveGhost"></span>
+            </div>
+
+            <div class="signature" id="signature">
+                Always wishing you well. ❤️
+            </div>
+
+        </section>
+
+        <section class="contact-section">
+
+            <h2>The door is open. ❤️</h2>
+
+            <p>
+                If you feel like talking, I'm only a message or
+                call away. You can reach out whenever you want.
+                No pressure, no expectations. Only if you want to.
+            </p>
+
+            <div class="contact-buttons">
+
+                <a class="contact-btn" id="smsLink" href="#">
+                    ✉ Text me
+                </a>
+
+                <a class="contact-btn" id="callLink" href="#" role="button">
+                    ☎ Call me
+                </a>
+
+                <a class="contact-btn whatsapp" id="whatsappLink"
+                   href="#" target="_blank" rel="noopener noreferrer">
+                    WhatsApp me
+                </a>
+
+            </div>
+
+            <p class="contact-note" id="contactNote" role="status"></p>
+
+            <p class="no-pressure">
+                You don't have to respond immediately.
+                Take your time. I just wanted you to hear me out.
+            </p>
+
+        </section>
+
+        <footer class="footer">
+            MADE WITH LOVE, JUST FOR YOU 🦋
+            <div class="footer-links">
+                <a href="story.html">← Read the story again</a>
+                <a href="index.html">Back to the start</a>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Playful call modal (shown only the first time she taps "Call me") -->
+    <div class="modal" id="callModal" hidden role="dialog" aria-modal="true" aria-labelledby="callTitle">
+        <div class="modal-card">
+            <button class="modal-close" id="callClose" aria-label="Close">✕</button>
+            <div class="modal-emoji" aria-hidden="true">📵</div>
+            <h2 class="sr-only" id="callTitle">Call</h2>
+            <div id="callLines" aria-live="polite"></div>
+            <div class="modal-actions" id="callActions" hidden>
+                <a class="contact-btn whatsapp" id="modalCall" href="#">Call again 📞</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="music-player">
+        <div class="music-icon">♫</div>
+
+        <div class="music-details">
+            <strong>Our little soundtrack</strong>
+            <span id="musicStatus">Your song</span>
+        </div>
+
+        <button class="music-toggle" id="musicToggle"
+                aria-label="Play or pause music">▶</button>
+
+        <audio id="backgroundMusic" data-turbo-permanent preload="auto" loop
+       src="assets/audio/teddy.mp3"></audio>
+    </div>
+
+    <script>
+    (function () {
+        "use strict";
+
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const isMobile = window.matchMedia("(max-width: 600px)").matches;
+
+        /* Everything that must stop when Turbo leaves this page */
+        let cancelled = false;
+        let butterflyTimer = null;
+        let observer = null;
+
+        /* ========== Final message ========== */
+        const finalMessage = `Teddy ❤️🧸,
+
+I don't know exactly what happens after this, and honestly, I don't want to force an outcome.
+
+I just wanted you to understand what has been on my heart. Behind the things I sometimes struggle to explain, there is someone who genuinely cares about you.
+
+I'm not saying everything has to be perfect. We are human, and we won't always understand each other. But I believe love should come with understanding, patience, respect, and consideration for each other's feelings.
+
+I don't expect you to have all the answers after reading this. I only hope you'll take a moment to understand where I'm coming from.
+
+Whatever you decide, I hope you know that the moments we shared meant something to me.
+
+And if you ever feel like talking, I'm here. ❤️`;
+
+        const loveText = "I LOVE YOU, TEDDY ❤️";
+
+        document.getElementById("fullText").textContent = finalMessage + "\n\n" + loveText;
+
+        /* ========== Contact ========== */
+        /* Local Ghana numbers, converted to international format (233...) */
+        const toIntl = (n) => "233" + String(n).replace(/\D/g, "").replace(/^0/, "");
+
+        const smsNumber = toIntl("0256879089");
+        const callNumber = toIntl("0256879089");
+        const whatsappNumber = toIntl("0508591872");
+
+        const introMessage =
+            "Hey you ❤️ I just finished going through your little surprise, " +
+            "and I have something I want to tell you. Can we talk? 🥹💕";
+
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+        const smsLink = document.getElementById("smsLink");
+        const callLink = document.getElementById("callLink");
+        const whatsappLink = document.getElementById("whatsappLink");
+        const modalCall = document.getElementById("modalCall");
+
+        const telHref = "tel:+" + callNumber;
+        const waHref = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(introMessage);
+        const smsHref = "sms:+" + smsNumber + (isIOS ? "&" : "?") + "body=" + encodeURIComponent(introMessage);
+
+        smsLink.href = smsHref;
+        callLink.href = telHref;
+        whatsappLink.href = waHref;
+        modalCall.href = telHref;
+
+        /* ========== Call joke modal (shows once, then she can really call) ========== */
+        const callModal = document.getElementById("callModal");
+        const callClose = document.getElementById("callClose");
+        const callLines = document.getElementById("callLines");
+        const callActions = document.getElementById("callActions");
+        let callTimers = [];
+        let lastFocus = null;
+        let jokeShown = false;
+
+        function addLine(text, cls) {
+            const p = document.createElement("p");
+            p.className = "call-line" + (cls ? " " + cls : "");
+            p.textContent = text;
+            callLines.appendChild(p);
+        }
+
+        function openCall(e) {
+            // After the first time, let the tel: link dial normally
+            if (jokeShown) return;
+            jokeShown = true;
+
+            e.preventDefault();
+            lastFocus = document.activeElement;
+            callLines.innerHTML = "";
+            callActions.hidden = true;
+            callModal.hidden = false;
+            document.body.style.overflow = "hidden";
+            callClose.focus();
+
+            addLine("😂 Oops! This number is unavailable at the moment.");
+            callTimers.push(setTimeout(() => addLine("Go on, try again. 😉"), 2000));
+            callTimers.push(setTimeout(() => {
+                addLine("Don't swallow your thoughts, just talk to me. ❤️", "final");
+                callActions.hidden = false;
+            }, 4200));
+        }
+
+        function closeCall() {
+            callTimers.forEach(clearTimeout);
+            callTimers = [];
+            callModal.hidden = true;
+            document.body.style.overflow = "";
+            if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        callLink.addEventListener("click", openCall);
+        callLink.addEventListener("keydown", (e) => {
+            if (e.key === " ") {
+                if (jokeShown) {
+                    e.preventDefault();
+                    window.location.href = telHref;
+                } else {
+                    openCall(e);
+                }
+            }
+        });
+        callClose.addEventListener("click", closeCall);
+        modalCall.addEventListener("click", () => { closeCall(); });
+        callModal.addEventListener("click", (e) => { if (e.target === callModal) closeCall(); });
+
+        function onEscape(e) {
+            if (e.key === "Escape" && !callModal.hidden) closeCall();
+        }
+        document.addEventListener("keydown", onEscape);
+
+        /* ========== Butterflies ========== */
+        const maxButterflies = isMobile ? 3 : 6;
+
+        function createButterfly() {
+            if (reduceMotion || document.hidden) return;
+            if (document.querySelectorAll(".butterfly").length >= maxButterflies) return;
+
+            const b = document.createElement("span");
+            b.className = "butterfly";
+            b.textContent = "🦋";
+            b.setAttribute("aria-hidden", "true");
+            b.style.left = Math.random() * 90 + "vw";
+            b.style.top = (55 + Math.random() * 35) + "vh";
+            b.style.setProperty("--dx", (Math.random() * 90 - 45).toFixed(0) + "px");
+            b.style.animationDuration = (6 + Math.random() * 5) + "s";
+            document.body.appendChild(b);
+            setTimeout(() => b.remove(), 11500);
+        }
+
+        butterflyTimer = setInterval(createButterfly, isMobile ? 3800 : 2200);
+
+        /* ========== Typing animation ========== */
+        const seg = (str) => (window.Intl && Intl.Segmenter)
+            ? Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(str), s => s.segment)
+            : Array.from(str);
+
+        const A = seg(finalMessage);
+        const B = seg(loveText);
+        const total = A.length + B.length;
+        const TYPING_KEY = "betweenUsTypingProgress";
+
+        const el = {
+            typed: document.getElementById("typed"),
+            ghost: document.getElementById("ghost"),
+            loveTyped: document.getElementById("loveTyped"),
+            loveGhost: document.getElementById("loveGhost"),
+            caret1: document.getElementById("caret1"),
+            caret2: document.getElementById("caret2"),
+            love: document.getElementById("loveLine"),
+            signature: document.getElementById("signature"),
+            msg: document.getElementById("finalMessage"),
+            card: document.getElementById("messageCard")
+        };
+
+        let progress = 0;
+        try {
+            const saved = JSON.parse(localStorage.getItem(TYPING_KEY) || "null");
+            // Resume a half-read message, but a finished one is written out again
+            // so she always sees it being written while she reads.
+            if (saved && saved.total === total && saved.p < total) progress = Math.max(0, saved.p);
+        } catch (err) { /* storage unavailable */ }
+
+        function saveTyping() {
+            try { localStorage.setItem(TYPING_KEY, JSON.stringify({ p: progress, total: total })); } catch (err) {}
+        }
+
+        function render() {
+            const n = A.length;
+            if (progress <= n) {
+                el.typed.textContent = A.slice(0, progress).join("");
+                el.ghost.textContent = A.slice(progress).join("");
+                el.caret1.style.display = "";
+                el.caret2.style.display = "none";
+                el.loveTyped.textContent = "";
+                el.loveGhost.textContent = B.join("");
+            } else {
+                el.typed.textContent = A.join("");
+                el.ghost.textContent = "";
+                el.caret1.style.display = "none";
+                el.caret2.style.display = "";
+                const j = progress - n;
+                el.loveTyped.textContent = B.slice(0, j).join("");
+                el.loveGhost.textContent = B.slice(j).join("");
+            }
+        }
+
+        function finish() {
+            el.msg.classList.add("typing-done");
+            el.love.classList.add("typing-done", "glow");
+            el.caret1.style.display = "none";
+            el.caret2.style.display = "none";
+            el.signature.classList.add("show");
+            saveTyping();
+        }
+
+        /* Keep the writing in view while she reads (unless she is scrolling herself) */
+        let lastUserScroll = 0;
+        function markUserScroll() { lastUserScroll = Date.now(); }
+        ["wheel", "touchmove"].forEach((evt) =>
+            window.addEventListener(evt, markUserScroll, { passive: true })
+        );
+
+        function followCaret() {
+            if (Date.now() - lastUserScroll < 5000) return;
+
+            const caret = progress <= A.length ? el.caret1 : el.caret2;
+            const bottom = caret.getBoundingClientRect().bottom;
+            const limit = window.innerHeight - 150;   // keep clear of the music player
+
+            if (bottom > limit) {
+                window.scrollBy({
+                    top: bottom - limit + 60,
+                    behavior: reduceMotion ? "auto" : "smooth"
+                });
+            }
+        }
+
+        const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+        function delayFor(unit, inLove) {
+            if (inLove) return 110 + Math.random() * 60;
+            let d = 32 + Math.random() * 38;
+            if (unit === ",") d += 150;
+            else if (unit === "." || unit === "!" || unit === "?") d += 380;
+            else if (unit === "\n") d += 420;
+            else if (unit === "❤️") d += 300;
+            return d;
+        }
+
+        async function typeAll() {
+            const n = A.length;
+            while (progress < total) {
+                if (cancelled) return;
+                if (progress === n) await sleep(1100);   // breath before the final words
+                if (cancelled) return;
+                const inLove = progress >= n;
+                const unit = inLove ? B[progress - n] : A[progress];
+                progress++;
+                render();
+                if (progress % 8 === 0) {
+                    saveTyping();
+                    followCaret();
+                }
+                await sleep(delayFor(unit, inLove));
+            }
+            if (cancelled) return;
+            await sleep(500);
+            if (cancelled) return;
+            finish();
+        }
+
+        render();
+
+        if (reduceMotion) {
+            progress = total;
+            render();
+            finish();
+        } else {
+            let started = false;
+            const start = () => { if (!started && !cancelled) { started = true; typeAll(); } };
+            if ("IntersectionObserver" in window) {
+                // Start as soon as the top of the card comes into view
+                observer = new IntersectionObserver((entries) => {
+                    if (entries.some(en => en.isIntersecting)) { observer.disconnect(); start(); }
+                }, { threshold: 0, rootMargin: "0px 0px -15% 0px" });
+                observer.observe(el.card);
+            } else {
+                start();
+            }
+        }
+
+        window.addEventListener("pagehide", saveTyping);
+
+        /* ========== Turbo cleanup: stop everything when leaving this page ========== */
+        document.addEventListener("turbo:before-render", () => {
+            cancelled = true;
+            saveTyping();
+            clearInterval(butterflyTimer);
+            if (observer) observer.disconnect();
+            callTimers.forEach(clearTimeout);
+            callTimers = [];
+            document.body.style.overflow = "";
+            document.removeEventListener("keydown", onEscape);
+            ["wheel", "touchmove"].forEach((evt) =>
+                window.removeEventListener(evt, markUserScroll)
+            );
+        }, { once: true });
+    })();
+    </script>
+
+</body>
+</html>

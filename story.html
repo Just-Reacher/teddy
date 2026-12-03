@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="turbo-cache-control" content="no-cache">
+<script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.13/dist/turbo.es2017-umd.js"></script>
+<script src="assets/js/music.js"></script>
+
+    <title>Our Story ❤️ | Between Us</title>
+    <meta name="description" content="A little story, written from the heart.">
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+</head>
+
+<body>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+        :root {
+            --purple: #8b5cf6;
+            --dark-purple: #5b21b6;
+            --light-purple: #f3edff;
+            --text: #373044;
+            --muted: #81788e;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fff;
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .page {
+            width: min(100% - 36px, 760px);
+            margin: auto;
+            padding: 30px 0 90px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 75px;
+        }
+
+        .brand {
+            color: var(--dark-purple);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .chapter {
+            font-size: 12px;
+            color: var(--muted);
+            background: var(--light-purple);
+            padding: 8px 13px;
+            border-radius: 30px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .eyebrow {
+            color: var(--purple);
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 8vw, 58px);
+            font-weight: 500;
+            color: #30243e;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .story-card {
+            /* Slightly see-through so the butterflies behind it can softly show */
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid #eee7f8;
+            border-radius: 22px;
+            padding: clamp(22px, 5vw, 42px);
+            box-shadow: 0 15px 50px rgba(91, 33, 182, 0.06);
+        }
+
+        .story-label {
+            color: var(--purple);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        #storyText {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(18px, 4vw, 21px);
+            line-height: 2;
+            color: #51465d;
+            overflow-wrap: break-word;
+        }
+
+        #storyText p {
+            margin-bottom: 1.25em;
+        }
+
+        #storyText p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Typing: the whole story is laid out from the start (so nothing
+           shifts) and each character fades in as it is "written". */
+
+        .tw {
+            opacity: 0;
+        }
+
+        .tw.on {
+            opacity: 1;
+        }
+
+        #storyText.typing .tw.on {
+            transition: opacity 0.35s ease;
+        }
+
+        /* Zero-width cursor so it never pushes the text around */
+        .cursor {
+            display: inline-block;
+            width: 0;
+            height: 21px;
+            position: relative;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        .cursor::after {
+            content: "";
+            position: absolute;
+            left: 3px;
+            top: 0;
+            width: 2px;
+            height: 21px;
+            background: var(--purple);
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .controls {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid #f0eaf7;
+        }
+
+        .control-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s ease;
+        }
+
+        .control-btn {
+            padding: 11px 17px;
+            min-height: 44px;
+            border-radius: 30px;
+            background: var(--light-purple);
+            color: var(--dark-purple);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .control-btn:hover {
+            background: #e9ddff;
+            transform: translateY(-2px);
+        }
+
+        .primary-btn {
+            background: var(--purple);
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: var(--dark-purple);
+        }
+
+        .speed-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .speed-area label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        select {
+            padding: 10px 13px;
+            border: 1px solid #e8def5;
+            border-radius: 10px;
+            background: white;
+            color: var(--dark-purple);
+            font-family: inherit;
+            outline: none;
+        }
+
+        .progress-area {
+            margin-top: 23px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 9px;
+        }
+
+        .progress-track {
+            height: 5px;
+            background: #f0eaf7;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--purple);
+            transition: width 0.1s linear;
+        }
+
+        .music-player {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(92%, 420px);
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid #eee5fa;
+            border-radius: 50px;
+            padding: 11px 17px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            box-shadow: 0 8px 30px rgba(40, 20, 70, 0.10);
+            z-index: 10;
+        }
+
+        .music-icon {
+            width: 37px;
+            height: 37px;
+            background: var(--light-purple);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--dark-purple);
+        }
+
+        .music-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .music-details strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .music-details span {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .music-toggle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--purple);
+            color: white;
+            font-size: 15px;
+        }
+
+        /* Floating butterflies (CSS-drawn, same family as index.html).
+           The layer sits behind the page content and never takes clicks. */
+
+        .butterflies {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bf {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: var(--s, 22px);
+            height: var(--s, 22px);
+            opacity: 0;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: bfTravel var(--dur, 26s) linear var(--delay, 0s) infinite both;
+        }
+
+        .bf-dir {
+            width: 100%;
+            height: 100%;
+            transform: rotate(var(--rot, 0deg));
+        }
+
+        .bf-sway {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            animation: bfSway var(--sway, 3.4s) ease-in-out infinite alternate;
+        }
+
+        .bf-wings {
+            position: absolute;
+            inset: 0;
+            animation: bfFlap 0.45s ease-in-out infinite alternate;
+        }
+
+        .bf-wing {
+            position: absolute;
+            top: 6%;
+            width: 48%;
+            height: 78%;
+            background: radial-gradient(circle at 40% 40%, #fff 0 12%, var(--c1, #e2d5fb) 13% 62%, var(--c2, #8b5cf6) 100%);
+            opacity: 0.88;
+        }
+
+        .bf-wing.l {
+            left: 2%;
+            border-radius: 90% 10% 70% 30% / 80% 20% 80% 20%;
+            transform-origin: 100% 50%;
+        }
+
+        .bf-wing.r {
+            right: 2%;
+            border-radius: 10% 90% 30% 70% / 20% 80% 20% 80%;
+            transform-origin: 0 50%;
+        }
+
+        .bf-body {
+            position: absolute;
+            left: 46%;
+            top: 12%;
+            width: 8%;
+            height: 76%;
+            border-radius: 50px;
+            background: var(--dark-purple);
+        }
+
+        @keyframes bfTravel {
+            0% {
+                transform: translate3d(var(--x0), var(--y0), 0);
+                opacity: 0;
+            }
+            8% { opacity: 0.85; }
+            92% { opacity: 0.85; }
+            100% {
+                transform: translate3d(var(--x1), var(--y1), 0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes bfSway {
+            from { transform: translate(-22px, 8px); }
+            to   { transform: translate(22px, -8px); }
+        }
+
+        @keyframes bfFlap {
+            from { transform: scaleX(1); }
+            to   { transform: scaleX(0.35); }
+        }
+
+        .ending {
+            display: none;
+            text-align: center;
+            padding: 35px 10px 10px;
+            color: var(--dark-purple);
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            line-height: 1.7;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Conclusion button (appears only once the story is fully revealed) */
+
+        .ending-action {
+            margin-top: 28px;
+        }
+
+        .conclusion-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 14px 28px;
+            border-radius: 30px;
+            background: var(--purple);
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.3;
+            text-decoration: none;
+            box-shadow: 0 9px 25px rgba(91, 33, 182, 0.18);
+            transition: 0.2s ease;
+            animation: btnRise 1s ease 1.2s backwards;
+        }
+
+        .conclusion-btn:hover {
+            background: var(--dark-purple);
+            transform: translateY(-2px);
+        }
+
+        @keyframes btnRise {
+            from { opacity: 0; transform: translateY(14px) scale(0.96); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @supports (min-height: 100dvh) {
+            body {
+                min-height: 100dvh;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page {
+                padding-top: 22px;
+            }
+
+            header {
+                margin-bottom: 55px;
+            }
+
+            .story-card {
+                border-radius: 17px;
+            }
+
+            .control-buttons {
+                gap: 8px;
+            }
+
+            .control-btn {
+                padding: 10px 13px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .page {
+                width: min(100% - 28px, 760px);
+            }
+
+            header {
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-bottom: 42px;
+            }
+
+            .chapter {
+                font-size: 11px;
+                padding: 7px 11px;
+            }
+
+            .eyebrow {
+                letter-spacing: 2px;
+            }
+
+            .music-player {
+                padding: 9px 13px;
+                gap: 10px;
+            }
+
+            .ending {
+                font-size: 20px;
+            }
+
+            .conclusion-btn {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .conclusion-btn {
+                animation-delay: 0s;
+            }
+
+            .butterflies {
+                display: none;
+            }
+        }
+
+        .turbo-progress-bar { background: #8b5cf6; }
+    </style>
+
+    <!-- Decorative butterflies are added here by the script below -->
+    <div class="butterflies" id="butterflies" aria-hidden="true"></div>
+
+    <main class="page">
+
+        <header>
+            <div class="brand">Between Us. ❤️</div>
+            <div class="chapter">CHAPTER 01 · THE STORY</div>
+        </header>
+
+        <section class="heading">
+            <p class="eyebrow">A little something from my heart</p>
+            <h1>Our Story, Teddy ❤️</h1>
+            <p class="subtitle">
+                Take your time. There's no rush.<br>
+                I want you to read every word.
+            </p>
+        </section>
+
+        <section class="story-card">
+
+            <p class="story-label">Dear Teddy ❤️🧸</p>
+
+            <!-- The full story lives here in the HTML (good for accessibility).
+                 The script reveals it character by character. -->
+            <div id="storyText" aria-live="off">
+                <p>I missed your call, but I called back. You said you would call me back, and I said okay. You eventually called, and I thought you were calling because of my earlier call. After the conversation, I then said small time since I thought there was nothing to say. You didn't even ask for the reason; you got angry, got pissed or whatever and hung up.</p>
+                <p>You called again, but by then, I had already felt disrespected, so I didn't feel the urge to answer. I wasn't angry, nor busy or even playing game just there with my laptop. You later came to text me "Good night" as early as 7 PM. I asked what's up, and you told me "the user is currently unavailable" and added "tit for tat?" there is a question mark here but I will let it slide.</p>
+                <p>I was a bit bored, so I decided to play the ignore-me-for-a-minute game, which eventually you did and I decided to make it an hour not to snub you, but you had a different thought about it.</p>
+                <p>The moment I realised you were angry, the only thought that came to mind was to send you your money which I quickly sent it for the sake of my mental and emotional health.</p>
+                <p>You told me I was snubbing you because I hung up your call, which was a pretty serious accusation. I couldn't even play the game because my dad had ruined it with 3 calls, I just posted it, and I can swear that I lasted less than 10 minutes there.</p>
+                <p>You claimed I didn't call back, another pretty lie. If I say you're confusing me with someone, you'll probably say no. I kept on saying "it's okay" and "okay" because you claimed you were pissed, and I felt texting you would only make things worse because you were getting everything wrong whicg was very very disturbing.</p>
+                <p>All this while, I was still cool and seeing things as normal. I even sent you a voice note singing something, which I rarely do, but somehow, nothing was okay. You brought up an expired issue that needed no explanation because it was also based on a lie.</p>
+                <p>You told me you loved me, and I said it back. Then you started questioning my love for you. What exactly do you expect me to do? Give you a particular reason to prove that I love you? Because I have done that several times already. So the best answer was "okay"...</p>
+                <p>Again, you asked me if I have feelings, if I even get hurt. Like, really...? I asked you a question, but I didn't get a proper answer. I called you, and surprisingly, you didn't even sound pissed the way you claimed you were. I again asked you the same question, and all I got were three replies: "NOTHING", "GOOD NIGHT" and "BYE". Then you hung up.</p>
+                <p>You woke up feeling okay, and suddenly you're ready to talk and text. Then I'm expected to text you, make your day and act like everything is fine.</p>
+                <p>What breaks me is that you really enjoy my company every single minute, but the very moment a little problem comes up, I have to carry everything because you're scared of having a broken heart. And when you feel safe again, you come back to me to confide in.</p>
+                <p>Funny how I trust you more than anything, yet sometimes I feel like that trust doesn't count for much.</p>
+                <p>I don't normally overthink when I'm with you or when you're texting me. So whenever I say "you win", it's because you really won. I don't let anyone win easily. I do everything to beat them, I always want to have the upperhand, but with you, I feel one thought is enough. No overthinking, no processing, just pure trust.</p>
+                <p>Right now, you can conclude that I'm snubbing you, but honestly, I have lost myself already, you saw what I posted "what more could I lose when I have already lost myself.. Maybe you're right I don't have any feelings, I don't feel hurt.. I am soulless". I'm tired of having to explain my intentions every time when I know exactly what I meant.</p>
+                <p>I am not perfect. I am just a boy, I am trying. I understand you as much as you do understand me, and also I am trying to give you the benefit of the doubt even when I felt hurt.</p>
+                <p>But sometimes, I wish you would pause and think about how your actions affect me too. I'm not the only one who should be careful with their words and actions. You also have someone on the other side who has feelings, who gets hurt and who sometimes chooses silence simply because explaining things has become exhausting.</p>
+                <p>I don't want to keep proving that I have feelings. I want to be in a position where my feelings are considered without having to fight to make them understood.</p>
+            </div>
+            <span class="cursor" id="cursor"></span>
+
+            <div class="controls">
+
+                <div class="control-buttons">
+                    <button class="control-btn primary-btn" id="playBtn">
+                        ▶ Start reading
+                    </button>
+
+                    <button class="control-btn" id="pauseBtn">
+                        Ⅱ Pause
+                    </button>
+
+                    <button class="control-btn" id="restartBtn">
+                        ↻ Restart
+                    </button>
+
+                    <button class="control-btn" id="skipBtn">
+                        Finish reading
+                    </button>
+                </div>
+
+                <div class="speed-area">
+                    <label for="speed">Choose your reading speed</label>
+
+                    <select id="speed">
+                        <option value="100">Very slow</option>
+                        <option value="65">Slow</option>
+                        <option value="40" selected>Normal</option>
+                        <option value="20">Fast</option>
+                        <option value="8">Very fast</option>
+                    </select>
+                </div>
+
+                <div class="progress-area">
+                    <div class="progress-info">
+                        <span>Reading progress</span>
+                        <span id="percentage">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="ending" id="ending">
+            And that's a little of what has been on my heart. ❤️
+
+            <div class="ending-action">
+                <a class="conclusion-btn" id="conclusionBtn" href="conclusion.html">Continue to Conclusion ❤️</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Persistent music position is restored when entering this page -->
+    <div class="music-player">
+        <div class="music-icon">♫</div>
+
+        <div class="music-details">
+            <strong>Our little soundtrack</strong>
+            <span id="musicStatus">Your song</span>
+        </div>
+
+        <button class="music-toggle" id="musicToggle" aria-label="Play or pause music">
+            ▶
+        </button>
+
+        <audio id="backgroundMusic" data-turbo-permanent preload="auto" loop
+       src="assets/audio/teddy.mp3"></audio>
+    </div>
+
+    <script>
+    (function () {
+        const storyText = document.getElementById("storyText");
+        const cursor = document.getElementById("cursor");
+        const playBtn = document.getElementById("playBtn");
+        const pauseBtn = document.getElementById("pauseBtn");
+        const restartBtn = document.getElementById("restartBtn");
+        const skipBtn = document.getElementById("skipBtn");
+        const speedSelect = document.getElementById("speed");
+        const progressBar = document.getElementById("progressBar");
+        const percentage = document.getElementById("percentage");
+        const ending = document.getElementById("ending");
+
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------------------------------------------------------------
+           Prepare the story: every character of the paragraphs already in
+           the HTML is wrapped in a span, so the full text is laid out (and
+           readable by assistive tech) before it is revealed.
+        --------------------------------------------------------------- */
+        const chars = [];   // { el, ch, paraEnd }
+
+        storyText.querySelectorAll("p").forEach((p) => {
+            const text = p.textContent.replace(/\s+/g, " ").trim();
+            const frag = document.createDocumentFragment();
+            p.textContent = "";
+
+            Array.from(text).forEach((ch) => {
+                if (ch === " ") {
+                    frag.appendChild(document.createTextNode(" "));
+                    return;
+                }
+                const span = document.createElement("span");
+                span.className = "tw";
+                span.textContent = ch;
+                frag.appendChild(span);
+                chars.push({ el: span, ch: ch, paraEnd: false });
+            });
+
+            p.appendChild(frag);
+            if (chars.length) chars[chars.length - 1].paraEnd = true;
+        });
+
+        const total = chars.length;
+
+        /* ---------------------------------------------------------------
+           Local storage (fails silently when unavailable)
+           Stores only: started, progress count, completed, chosen speed.
+        --------------------------------------------------------------- */
+        const STORE_KEY = "betweenUs.story.v1";
+
+        let index = 0;
+        let started = false;
+        let done = false;
+        let typingTimer = null;
+        let isTyping = false;
+
+        function loadState() {
+            try {
+                const data = JSON.parse(window.localStorage.getItem(STORE_KEY));
+                if (!data || typeof data !== "object") return null;
+                return data;
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function saveState() {
+            try {
+                window.localStorage.setItem(STORE_KEY, JSON.stringify({
+                    started: started,
+                    count: index,
+                    done: done,
+                    speed: speedSelect.value
+                }));
+            } catch (error) {
+                // Storage unavailable: the story still works, progress just isn't kept.
+            }
+        }
+
+        /* ---------------------------------------------------------------
+           Typing
+        --------------------------------------------------------------- */
+        function updateProgress() {
+            const progress = total ? (index / total) * 100 : 0;
+
+            progressBar.style.width = progress + "%";
+            percentage.textContent = Math.floor(progress) + "%";
+        }
+
+        function placeCursor() {
+            if (!total) return;
+            if (index === 0) chars[0].el.before(cursor);
+            else chars[index - 1].el.after(cursor);
+        }
+
+        function delayFor(item) {
+            let delay = Number(speedSelect.value);
+
+            if (item.ch === "." || item.ch === "!" || item.ch === "?") {
+                delay += 350;
+            } else if (item.ch === "," || item.ch === ";") {
+                delay += 150;
+            }
+
+            if (item.paraEnd) delay += 600;   // breathing space between paragraphs
+            return delay;
+        }
+
+        // Gently keep the writing in view, unless the visitor is scrolling themselves
+        let lastUserScroll = 0;
+        ["wheel", "touchmove"].forEach((evt) =>
+            window.addEventListener(evt, () => { lastUserScroll = Date.now(); }, { passive: true })
+        );
+
+        function followCursor() {
+            if (Date.now() - lastUserScroll < 5000) return;
+
+            const bottom = cursor.getBoundingClientRect().bottom;
+            const limit = window.innerHeight - 150;   // keep clear of the music player
+
+            if (bottom > limit) {
+                window.scrollBy({
+                    top: bottom - limit + 60,
+                    behavior: reduceMotion ? "auto" : "smooth"
+                });
+            }
+        }
+
+        function typeNextCharacter() {
+            if (!isTyping) return;
+
+            if (index >= total) {
+                finishStory(true);
+                return;
+            }
+
+            const item = chars[index];
+            item.el.classList.add("on");
+            index++;
+
+            placeCursor();
+            updateProgress();
+
+            if (index % 10 === 0) {
+                saveState();
+                followCursor();
+            }
+
+            typingTimer = setTimeout(typeNextCharacter, delayFor(item));
+        }
+
+        function startReading() {
+            if (index >= total || isTyping) return;
+
+            isTyping = true;
+            started = true;
+            ending.style.display = "none";
+            cursor.style.display = "inline-block";
+            storyText.classList.add("typing");
+
+            playBtn.textContent = "▶ Reading...";
+            placeCursor();
+            saveState();
+
+            if (reduceMotion) {
+                finishStory(false);
+                return;
+            }
+
+            typeNextCharacter();
+        }
+
+        function pauseReading() {
+            if (!isTyping) return;
+
+            isTyping = false;
+            clearTimeout(typingTimer);
+
+            cursor.style.display = "none";
+            playBtn.textContent = "▶ Resume reading";
+            saveState();
+        }
+
+        function finishStory(live) {
+            isTyping = false;
+            clearTimeout(typingTimer);
+
+            storyText.classList.remove("typing");
+            chars.forEach((item) => item.el.classList.add("on"));
+
+            cursor.style.display = "none";
+            index = total;
+            done = true;
+            started = true;
+
+            updateProgress();
+
+            // The ending message and the "Continue to Conclusion" button only
+            // appear once the whole story has been revealed.
+            ending.style.display = "block";
+            playBtn.textContent = "✓ Completed";
+            saveState();
+
+            if (live && Date.now() - lastUserScroll > 5000) {
+                ending.scrollIntoView({
+                    behavior: reduceMotion ? "auto" : "smooth",
+                    block: "center"
+                });
+            }
+        }
+
+        function restartReading() {
+            pauseReading();
+            clearTimeout(typingTimer);
+            isTyping = false;
+
+            storyText.classList.remove("typing");
+            chars.forEach((item) => item.el.classList.remove("on"));
+
+            index = 0;
+            done = false;
+            ending.style.display = "none";
+            playBtn.textContent = "▶ Start reading";
+
+            updateProgress();
+            startReading();
+        }
+
+        // Pause quietly while the tab is hidden so no text is written unseen
+        let resumeAfterHidden = false;
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                if (isTyping) {
+                    resumeAfterHidden = true;
+                    clearTimeout(typingTimer);
+                }
+            } else if (resumeAfterHidden) {
+                resumeAfterHidden = false;
+                if (isTyping) typingTimer = setTimeout(typeNextCharacter, 300);
+            }
+        });
+
+        playBtn.addEventListener("click", startReading);
+        pauseBtn.addEventListener("click", pauseReading);
+        restartBtn.addEventListener("click", restartReading);
+        skipBtn.addEventListener("click", () => finishStory(false));
+
+        speedSelect.addEventListener("change", () => {
+            saveState();
+            if (isTyping) {
+                clearTimeout(typingTimer);
+                typeNextCharacter();
+            }
+        });
+
+        window.addEventListener("pagehide", saveState);
+
+        /* ---------------------------------------------------------------
+           Restore the visitor's place, or begin a first visit
+        --------------------------------------------------------------- */
+        let autoStartTimer = null;
+
+        // stop the typing when Turbo leaves this page
+        document.addEventListener("turbo:before-render", () => {
+            saveState();
+            isTyping = false;
+            resumeAfterHidden = false;
+            clearTimeout(typingTimer);
+            clearTimeout(autoStartTimer);
+        }, { once: true });
+
+        // Any manual choice cancels the automatic start
+        document.querySelector(".control-buttons").addEventListener(
+            "click",
+            () => clearTimeout(autoStartTimer),
+            true
+        );
+
+        (function init() {
+            const saved = loadState();
+
+            if (saved && Array.from(speedSelect.options).some((o) => o.value === String(saved.speed))) {
+                speedSelect.value = String(saved.speed);
+            }
+
+            let count = saved ? Math.floor(Number(saved.count)) : 0;
+            if (!Number.isFinite(count) || count < 0) count = 0;
+            count = Math.min(count, total);
+
+            if ((saved && saved.done === true) || reduceMotion) {
+                finishStory(false);
+                return;
+            }
+
+            if (count > 0) {
+                // Returning mid-story: show what was already written, then carry on
+                for (let i = 0; i < count; i++) chars[i].el.classList.add("on");
+                index = count;
+                started = true;
+                updateProgress();
+                playBtn.textContent = "▶ Resume reading";
+            }
+
+            // Begin (or continue) naturally without making the visitor wait
+            autoStartTimer = setTimeout(startReading, count > 0 ? 600 : 900);
+        })();
+
+        /* ---------------------------------------------------------------
+           Butterflies
+        --------------------------------------------------------------- */
+        (function () {
+            const layer = document.getElementById("butterflies");
+            if (!layer || reduceMotion) return;
+
+            const isMobile = window.matchMedia("(max-width: 600px)").matches;
+            const count = isMobile ? 3 : 5;
+            const palettes = [
+                ["#e2d5fb", "#8b5cf6"],
+                ["#f4c6df", "#c97bb0"],
+                ["#cdd9f8", "#7f93d6"],
+                ["#efe6ff", "#5b21b6"]
+            ];
+            const rand = (a, b) => a + Math.random() * (b - a);
+
+            function edgePoint(edge) {
+                const off = 12;
+                switch (edge) {
+                    case 0: return [rand(0, 100), -off];
+                    case 1: return [100 + off, rand(0, 100)];
+                    case 2: return [rand(0, 100), 100 + off];
+                    default: return [-off, rand(0, 100)];
+                }
+            }
+
+            function route(b) {
+                const from = Math.floor(Math.random() * 4);
+                const to = (from + 2 + Math.floor(rand(-1, 2)) + 4) % 4;
+                const a = edgePoint(from);
+                const z = edgePoint(to === from ? (from + 2) % 4 : to);
+
+                const dx = (z[0] - a[0]) * window.innerWidth / 100;
+                const dy = (z[1] - a[1]) * window.innerHeight / 100;
+                const angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+
+                b.style.setProperty("--x0", a[0] + "vw");
+                b.style.setProperty("--y0", a[1] + "vh");
+                b.style.setProperty("--x1", z[0] + "vw");
+                b.style.setProperty("--y1", z[1] + "vh");
+                b.style.setProperty("--rot", angle + "deg");
+                b.style.setProperty("--dur", rand(22, 38).toFixed(1) + "s");
+            }
+
+            for (let i = 0; i < count; i++) {
+                const p = palettes[i % palettes.length];
+                const b = document.createElement("div");
+                b.className = "bf";
+                b.style.setProperty("--s", Math.round(rand(isMobile ? 15 : 17, isMobile ? 21 : 26)) + "px");
+                b.style.setProperty("--c1", p[0]);
+                b.style.setProperty("--c2", p[1]);
+                b.style.setProperty("--delay", (i * 4 + rand(0, 5)).toFixed(1) + "s");
+                b.style.setProperty("--sway", rand(2.6, 4.4).toFixed(1) + "s");
+                b.innerHTML =
+                    '<div class="bf-dir"><div class="bf-sway"><div class="bf-wings">' +
+                    '<span class="bf-wing l"></span><span class="bf-wing r"></span>' +
+                    '</div><span class="bf-body"></span></div></div>';
+                b.querySelector(".bf-wings").style.animationDuration = rand(0.35, 0.6).toFixed(2) + "s";
+
+                route(b);
+                b.addEventListener("animationiteration", (e) => {
+                    if (e.animationName === "bfTravel") route(b);
+                });
+                layer.appendChild(b);
+            }
+        })();
+    })();
+    </script>
+
+</body>
+</html>
